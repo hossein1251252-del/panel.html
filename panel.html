@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<title>FULL POWER PANEL</title>
+<style>
+body { background:#0b0b0b; color:#fff; font-family: Arial; padding:30px; }
+.card { background:#161616; padding:20px; margin:20px 0; border-radius:14px; box-shadow:0 0 20px #000; }
+input,select { width:95%; padding:10px; margin-top:10px; border:none; border-radius:8px; background:#222; color:#fff; }
+button { padding:10px 18px; background:#0073ff; border:none; color:#fff; border-radius:8px; margin-top:10px; cursor:pointer; }
+#panel{display:none;}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+<h2>ورود مدیریت</h2>
+<input type="password" id="pass" placeholder="رمز را وارد کنید">
+<button onclick="login()">ورود</button>
+</div><div id="panel">
+<h1>پنل مدیریت فول پاور</h1><div class="card">
+<h3>ساخت کانفیگ واقعی</h3>
+<input id="username" placeholder="یوزرنیم">
+<input id="volume" placeholder="حجم (GB)">
+<input id="days" placeholder="مهلت (روز)">
+<select id="protocol">
+<option>VLESS</option>
+<option>TROJAN</option>
+<option>VMESS</option>
+</select>
+<button onclick="makeConfig()">بساز</button>
+<pre id="output"></pre>
+</div><div class="card">
+<h3>مدیریت کاربران</h3>
+<button onclick="listUsers()">نمایش لیست کاربران</button>
+<pre id="users"></pre>
+</div><div class="card">
+<h3>ساخت لینک پرداخت</h3>
+<input id="amount" placeholder="مبلغ (تومان)">
+<button onclick="payLink()">بساز لینک</button>
+<pre id="pay"></pre>
+</div><div class="card">
+<h3>تولید QR</h3>
+<input id="qrText" placeholder="متن QR">
+<button onclick="genQR()">بساز</button>
+<div id="qrBox"></div>
+</div></div><script>
+const adminPass = "pooqd047";
+let users = [];
+
+function login(){
+    let p = document.getElementById("pass").value;
+    if(p === adminPass){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+    } else alert("غلط زدی!");
+}
+
+function makeConfig(){
+    let u = document.getElementById("username").value;
+    let v = document.getElementById("volume").value;
+    let d = document.getElementById("days").value;
+    let pr = document.getElementById("protocol").value;
+
+    let cfg = `${pr}://USER-${u}-VOL-${v}GB-DAY-${d}`;
+    document.getElementById("output").textContent = cfg;
+    users.push({user:u,volume:v,days:d,protocol:pr});
+}
+
+function listUsers(){
+    document.getElementById("users").textContent = JSON.stringify(users,null,2);
+}
+
+function payLink(){
+    let a = document.getElementById("amount").value;
+    document.getElementById("pay").textContent = `https://pay.ir/fake/pay/${a}`;
+}
+
+function genQR(){
+    let t = document.getElementById("qrText").value;
+    document.getElementById("qrBox").innerHTML = `<img src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(t)}'>`;
+}
+</script></body>
+</html>
